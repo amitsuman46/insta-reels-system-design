@@ -1,0 +1,337 @@
+{
+  "topic": "Networking Essentials for system design interviews, a 2-minute roundup",
+  "slug": "networking-essentials",
+  "duration": 120,
+  "scenes": [
+    {
+      "type": "hook",
+      "emoji": "🌐",
+      "title": "Every **networking** concept for your interview",
+      "subtitle": "In 2 minutes",
+      "narration": "Every networking concept interviewers test."
+    },
+    {
+      "type": "bullets",
+      "heading": "3 layers that matter",
+      "items": [
+        "L3 Network: **IP** addressing, routing",
+        "L4 Transport: **TCP**, UDP, QUIC",
+        "L7 Application: **HTTP**, DNS, WebSockets"
+      ],
+      "narration": "Layer three, IP, routes packets. Layer four, TCP or UDP, delivers them. Layer seven is HTTP."
+    },
+    {
+      "type": "flow",
+      "heading": "One web request",
+      "nodes": [
+        {
+          "id": "dns",
+          "label": "DNS lookup",
+          "icon": "🔎"
+        },
+        {
+          "id": "tcp",
+          "label": "TCP handshake",
+          "icon": "🤝"
+        },
+        {
+          "id": "http",
+          "label": "HTTP GET",
+          "icon": "📨"
+        },
+        {
+          "id": "resp",
+          "label": "Response",
+          "icon": "📦"
+        }
+      ],
+      "edges": [
+        {
+          "from": "dns",
+          "to": "tcp",
+          "label": "IP"
+        },
+        {
+          "from": "tcp",
+          "to": "http",
+          "label": "connected"
+        },
+        {
+          "from": "http",
+          "to": "resp",
+          "label": "200 OK"
+        }
+      ],
+      "narration": "Open a URL: DNS finds the IP, TCP handshakes, HTTP sends the request. Keep-alive reuses connections."
+    },
+    {
+      "type": "compare",
+      "heading": "TCP vs UDP",
+      "options": [
+        {
+          "label": "TCP",
+          "verdict": "good",
+          "note": "Reliable, ordered. **The default**"
+        },
+        {
+          "label": "UDP",
+          "verdict": "meh",
+          "note": "Fast, no guarantees: games, video"
+        },
+        {
+          "label": "Video call: both",
+          "verdict": "good",
+          "note": "TCP signaling, **UDP media**"
+        }
+      ],
+      "narration": "TCP is reliable, ordered, and your default. UDP trades guarantees for speed: live video, games. Justify it for points."
+    },
+    {
+      "type": "array",
+      "heading": "Status codes to know",
+      "cells": [
+        "200",
+        "201",
+        "301",
+        "302",
+        "401",
+        "403",
+        "404",
+        "429",
+        "500",
+        "502"
+      ],
+      "highlight": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "note": "401 = not logged in · 403 = **not allowed**",
+      "narration": "Status codes: two hundred OK, four oh one unauthenticated, four oh three forbidden, four twenty nine rate limited."
+    },
+    {
+      "type": "compare",
+      "heading": "Pick your API style",
+      "options": [
+        {
+          "label": "REST + JSON",
+          "verdict": "good",
+          "note": "**The default** choice"
+        },
+        {
+          "label": "GraphQL",
+          "verdict": "meh",
+          "note": "Exact fields, complex backend"
+        },
+        {
+          "label": "gRPC + Protobuf",
+          "verdict": "good",
+          "note": "Binary, typed, **much smaller**"
+        }
+      ],
+      "narration": "REST is the default. GraphQL fetches exactly the fields you need. gRPC sends compact binary protobuf over HTTP two."
+    },
+    {
+      "type": "flow",
+      "heading": "REST outside, gRPC inside",
+      "nodes": [
+        {
+          "id": "b",
+          "label": "Browser",
+          "icon": "📱",
+          "row": 1
+        },
+        {
+          "id": "gw",
+          "label": "API Gateway",
+          "icon": "🚪",
+          "row": 1
+        },
+        {
+          "id": "o",
+          "label": "Orders",
+          "icon": "📦",
+          "row": 2
+        },
+        {
+          "id": "p",
+          "label": "Payments",
+          "icon": "💳",
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "b",
+          "to": "gw",
+          "label": "REST"
+        },
+        {
+          "from": "gw",
+          "to": "o",
+          "label": "gRPC"
+        },
+        {
+          "from": "gw",
+          "to": "p",
+          "label": "gRPC"
+        }
+      ],
+      "narration": "Browsers can't call gRPC directly, so: REST outside, gRPC inside."
+    },
+    {
+      "type": "compare",
+      "heading": "Real-time options",
+      "options": [
+        {
+          "label": "SSE",
+          "verdict": "good",
+          "note": "One-way push: **live bids**"
+        },
+        {
+          "label": "WebSockets",
+          "verdict": "meh",
+          "note": "Two-way chat, but **stateful**"
+        },
+        {
+          "label": "WebRTC",
+          "verdict": "good",
+          "note": "Peer-to-peer **video calls**"
+        }
+      ],
+      "narration": "SSE pushes one way, like live bids. WebSockets go both ways, but they're stateful. WebRTC does peer-to-peer calls."
+    },
+    {
+      "type": "hook",
+      "emoji": "🔥",
+      "title": "Now the part **interviewers** push on",
+      "subtitle": "Scale, latency, failure",
+      "narration": "Now the part interviewers push on."
+    },
+    {
+      "type": "compare",
+      "heading": "Load balancers",
+      "options": [
+        {
+          "label": "Client-side (gRPC, Redis)",
+          "verdict": "good",
+          "note": "**No extra hop**, slower updates"
+        },
+        {
+          "label": "Dedicated L4",
+          "verdict": "good",
+          "note": "IP + port. Great for **WebSockets**"
+        },
+        {
+          "label": "Dedicated L7",
+          "verdict": "good",
+          "note": "Reads HTTP, **routes by URL**"
+        }
+      ],
+      "narration": "Client-side balancing skips a hop. Dedicated balancers work at layer four, on IP and port, or layer seven, reading HTTP."
+    },
+    {
+      "type": "bullets",
+      "heading": "Pick a server",
+      "items": [
+        "Round robin / random: simple",
+        "Least connections: **WebSockets, SSE**",
+        "Least response time: latency-aware",
+        "IP hash: **sticky** sessions",
+        "Health checks remove **dead servers**"
+      ],
+      "narration": "Round robin is simple. Least connections suits long-lived WebSockets. IP hash keeps users sticky. Health checks drop dead servers."
+    },
+    {
+      "type": "stat",
+      "value": "~56 ms",
+      "label": "NY ↔ London round trip, **at best**",
+      "sub": "Fix: CDNs + regional partitioning",
+      "narration": "New York to London: at least fifty-six milliseconds round trip. Physics. So use CDNs and partition by region."
+    },
+    {
+      "type": "code",
+      "heading": "Retry safely",
+      "code": "key = uuid4()  # once per charge\nfor n in range(5):\n  try:\n    return charge(10, key,\n                  timeout=2)\n  except Timeout:\n    sleep(2**n + random())",
+      "narration": "Networks fail. Set timeouts, retry with exponential backoff and jitter, and use idempotency keys so retries never double charge."
+    },
+    {
+      "type": "flow",
+      "heading": "Circuit breaker",
+      "nodes": [
+        {
+          "id": "c",
+          "label": "Closed",
+          "icon": "✅",
+          "row": 1
+        },
+        {
+          "id": "o",
+          "label": "Open",
+          "icon": "⛔",
+          "row": 1
+        },
+        {
+          "id": "h",
+          "label": "Half-open",
+          "icon": "🟡",
+          "row": 2
+        }
+      ],
+      "edges": [
+        {
+          "from": "c",
+          "to": "o",
+          "label": "failures"
+        },
+        {
+          "from": "o",
+          "to": "h",
+          "label": "timeout"
+        },
+        {
+          "from": "h",
+          "to": "c",
+          "label": "test ok"
+        },
+        {
+          "from": "h",
+          "to": "o",
+          "label": "test fails"
+        }
+      ],
+      "narration": "Still failing? A circuit breaker trips open to fail fast, then half-open: one test request closes or reopens it."
+    },
+    {
+      "type": "bullets",
+      "heading": "4 takeaways",
+      "numbered": true,
+      "items": [
+        "How a request travels: **IP, DNS, TCP**",
+        "TCP vs UDP, HTTP, WebSockets, gRPC",
+        "Client-side vs dedicated **load balancing**",
+        "Go regional, **design for failure**"
+      ],
+      "narration": "Recap: request flow, protocols, load balancing, distance and failure. Always justify your choices."
+    },
+    {
+      "type": "outro",
+      "question": "TCP or UDP for a **multiplayer game**?",
+      "narration": "TCP or UDP for a multiplayer game? Comment below, and follow for more."
+    }
+  ],
+  "caption": "Every networking concept you need for a system design interview, in 2 minutes 🌐\n\n✅ L3 IP, L4 TCP/UDP, L7 HTTP\n✅ TCP by default, justify UDP\n✅ REST outside, gRPC inside\n✅ SSE one-way, WebSockets two-way, WebRTC for calls\n✅ Client-side vs dedicated L4/L7 load balancers\n✅ NY to London: ~56 ms round trip minimum, so go regional + CDN\n✅ Timeouts, backoff + jitter, idempotency keys, circuit breakers\n\nBased on Hello Interview's Networking Essentials guide.\n\nTCP or UDP for a multiplayer game? 👇",
+  "hashtags": [
+    "systemdesign",
+    "systemdesigninterview",
+    "networking",
+    "softwareengineering",
+    "programming",
+    "backend",
+    "tcpip",
+    "websockets",
+    "codinginterview",
+    "techreels"
+  ]
+}

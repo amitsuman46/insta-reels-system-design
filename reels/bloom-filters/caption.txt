@@ -1,0 +1,11 @@
+5 disk reads for a key that doesn't even exist 💾 Here's how databases skip them.
+
+❌ Read every file on disk → one seek per file
+⚠️ Keep every key in RAM → tens of GB
+✅ Bloom filter per file → bit array + k hashes
+✅ Any bit 0 = definitely not there. All 1s = maybe
+✅ 1B keys at 1% false positives ≈ 1.2 GB (~9.6 bits/key)
+
+Why can't you delete a key from a Bloom filter? Tell me below 👇
+
+#systemdesign #bloomfilter #datastructures #cassandra #databases #backend #softwareengineering #programming #codinginterview #techreels

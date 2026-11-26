@@ -1,0 +1,11 @@
+node_modules
+out
+public/reels
+reels/*/audio
+.env
+reels/*/audio-cache
+reels/*/*.mp4
+reels/*/preview
+reels/*/props.json
+.DS_Store
+.claude/settings.local.json

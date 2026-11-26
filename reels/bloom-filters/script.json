@@ -1,0 +1,101 @@
+{
+  "topic": "Bloom filters: how databases like Cassandra skip disk reads for keys that don't exist",
+  "slug": "bloom-filters",
+  "duration": 45,
+  "scenes": [
+    {
+      "type": "hook",
+      "emoji": "💾",
+      "title": "5 disk reads for a key that **doesn't exist**",
+      "subtitle": "How LSM databases skip them",
+      "narration": "Five disk reads. For a key that doesn't exist."
+    },
+    {
+      "type": "compare",
+      "heading": "Is the key in this file?",
+      "options": [
+        {
+          "label": "Read every file on disk",
+          "verdict": "bad",
+          "note": "One **disk seek** per file"
+        },
+        {
+          "label": "Keep every key in RAM",
+          "verdict": "meh",
+          "note": "**Tens of GB** for 1B keys"
+        },
+        {
+          "label": "Bloom filter per file",
+          "verdict": "good",
+          "note": "Tiny, and **never** misses a key"
+        }
+      ],
+      "narration": "Reading every file costs a disk seek each. Keeping all keys in RAM costs tens of gigabytes. Cassandra keeps a Bloom filter per file instead."
+    },
+    {
+      "type": "array",
+      "heading": "Bit array + 3 hashes",
+      "cells": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "highlight": [
+        2,
+        7,
+        12
+      ],
+      "note": "add(key): 3 hashes → **3 bits** set to 1",
+      "narration": "A Bloom filter is a bit array. To add a key, run three hash functions and flip those bits to one."
+    },
+    {
+      "type": "bullets",
+      "heading": "Checking a key",
+      "items": [
+        "Any bit is 0 → **definitely not** there",
+        "All bits are 1 → **maybe** there",
+        "Only a maybe costs a disk read",
+        "**False positives**, never false negatives"
+      ],
+      "narration": "To check, hash again. Any zero bit? Definitely not there, skip the disk. All ones? Maybe, so read the file."
+    },
+    {
+      "type": "stat",
+      "value": "~1.2 GB",
+      "label": "1B keys at **1%** false positives",
+      "sub": "~9.6 bits per key, 7 hash functions",
+      "narration": "A billion keys at a one percent false positive rate? About one point two gigabytes."
+    },
+    {
+      "type": "outro",
+      "question": "Why can't you **delete** from a Bloom filter?",
+      "narration": "Why can't you just delete a key from a Bloom filter? Comment below, and follow for more system design."
+    }
+  ],
+  "caption": "5 disk reads for a key that doesn't even exist 💾 Here's how databases skip them.\n\n❌ Read every file on disk → one seek per file\n⚠️ Keep every key in RAM → tens of GB\n✅ Bloom filter per file → bit array + k hashes\n✅ Any bit 0 = definitely not there. All 1s = maybe\n✅ 1B keys at 1% false positives ≈ 1.2 GB (~9.6 bits/key)\n\nWhy can't you delete a key from a Bloom filter? Tell me below 👇",
+  "hashtags": [
+    "systemdesign",
+    "bloomfilter",
+    "datastructures",
+    "cassandra",
+    "databases",
+    "backend",
+    "softwareengineering",
+    "programming",
+    "codinginterview",
+    "techreels"
+  ]
+}

@@ -1,0 +1,15 @@
+Every networking concept you need for a system design interview, in 2 minutes 🌐
+
+✅ L3 IP, L4 TCP/UDP, L7 HTTP
+✅ TCP by default, justify UDP
+✅ REST outside, gRPC inside
+✅ SSE one-way, WebSockets two-way, WebRTC for calls
+✅ Client-side vs dedicated L4/L7 load balancers
+✅ NY to London: ~56 ms round trip minimum, so go regional + CDN
+✅ Timeouts, backoff + jitter, idempotency keys, circuit breakers
+
+Based on Hello Interview's Networking Essentials guide.
+
+TCP or UDP for a multiplayer game? 👇
+
+#systemdesign #systemdesigninterview #networking #softwareengineering #programming #backend #tcpip #websockets #codinginterview #techreels

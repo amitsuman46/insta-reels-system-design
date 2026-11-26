@@ -1,0 +1,9 @@
+1 user. 10,000 requests per second. 🚦 How does your API survive?
+
+❌ Count requests in the DB → the DB goes down
+⚠️ Fixed window counter → 2x burst at window edges
+✅ Token bucket → tokens in Redis, checked at the gateway in <1 ms
+
+Ever hit a 429? Tell me below 👇
+
+#systemdesign #ratelimiting #backend #softwareengineering #codinginterview #redis #programming #techreels

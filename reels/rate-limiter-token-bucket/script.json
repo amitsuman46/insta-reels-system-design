@@ -1,0 +1,61 @@
+{
+  "topic": "How APIs stop spammers: rate limiting with a token bucket",
+  "slug": "rate-limiter-token-bucket",
+  "duration": 45,
+  "scenes": [
+    {
+      "type": "hook",
+      "emoji": "🚦",
+      "title": "One user sends **10,000 requests** a second.",
+      "subtitle": "How does your API survive?",
+      "narration": "One user just fired ten thousand requests in a single second. How does your API survive?"
+    },
+    {
+      "type": "compare",
+      "heading": "3 ways to stop it",
+      "options": [
+        { "label": "Count every request in the DB", "verdict": "bad", "note": "Now your **DB** goes down" },
+        { "label": "Fixed window counter", "verdict": "meh", "note": "**2x burst** at window edges" },
+        { "label": "Token bucket", "verdict": "good", "note": "Smooth, and allows short bursts" }
+      ],
+      "narration": "Counting every request in the database? Now the database goes down. A fixed window counter lets double the traffic through at the window edge. The real answer is a token bucket."
+    },
+    {
+      "type": "array",
+      "heading": "Bucket of 10 tokens",
+      "cells": [1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
+      "highlight": [0, 1, 2, 3, 4, 5],
+      "note": "1 request = **1 token**. Empty bucket = **429**",
+      "narration": "Every user gets a bucket of ten tokens that refills every second. Each request spends one token. Bucket empty? You get a four twenty nine."
+    },
+    {
+      "type": "flow",
+      "heading": "Where does it live?",
+      "nodes": [
+        { "id": "u", "label": "Client", "icon": "📱" },
+        { "id": "gw", "label": "API Gateway", "icon": "🚪" },
+        { "id": "r", "label": "Redis", "icon": "⚡", "row": 2 },
+        { "id": "s", "label": "Service", "icon": "🖥️", "row": 2 }
+      ],
+      "edges": [
+        { "from": "u", "to": "gw", "label": "request" },
+        { "from": "gw", "to": "r", "label": "tokens?" },
+        { "from": "gw", "to": "s", "label": "allowed" }
+      ],
+      "narration": "The check runs at the API gateway, and the token counts live in Redis, so every server sees the same bucket."
+    },
+    {
+      "type": "stat",
+      "value": "< 1 ms",
+      "label": "per check, **zero** DB load",
+      "narration": "Each check takes under a millisecond, with zero load on your database."
+    },
+    {
+      "type": "outro",
+      "question": "Ever hit a **429 Too Many Requests**?",
+      "narration": "Have you ever hit a four twenty nine? Tell me in the comments, and follow for more system design."
+    }
+  ],
+  "caption": "1 user. 10,000 requests per second. 🚦 How does your API survive?\n\n❌ Count requests in the DB → the DB goes down\n⚠️ Fixed window counter → 2x burst at window edges\n✅ Token bucket → tokens in Redis, checked at the gateway in <1 ms\n\nEver hit a 429? Tell me below 👇",
+  "hashtags": ["systemdesign", "ratelimiting", "backend", "softwareengineering", "codinginterview", "redis", "programming", "techreels"]
+}
